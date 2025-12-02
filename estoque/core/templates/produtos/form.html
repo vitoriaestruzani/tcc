@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{% if produto %}Editar{% else %}Novo{% endif %} Produto</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="form-label">Nome</label>
+        <input type="text" name="nome" class="form-control" value="{{ produto.nome }}">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fornecedor</label>
+        <select name="fornecedor" class="form-select">
+            {% for f in fornecedores %}
+                <option value="{{ f.id }}"
+                    {% if produto.fornecedor.id == f.id %}selected{% endif %}>
+                    {{ f.nome }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Quantidade</label>
+        <input type="number" name="quantidade" class="form-control" value="{{ produto.quantidade }}">
+    </div>
+
+    <button class="btn btn-success">Salvar</button>
+</form>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Fornecedores</h2>
+
+<a class="btn btn-primary mb-3" href="/fornecedores/novo/">Adicionar Fornecedor</a>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Telefone</th>
+        <th>Email</th>
+        <th>Ações</th>
+    </tr>
+
+    {% for f in fornecedores %}
+    <tr>
+        <td>{{ f.id }}</td>
+        <td>{{ f.nome }}</td>
+        <td>{{ f.telefone }}</td>
+        <td>{{ f.email }}</td>
+        <td>
+            <a class="btn btn-warning btn-sm" href="/fornecedores/editar/{{ f.id }}/">Editar</a>
+            <a class="btn btn-danger btn-sm" href="/fornecedores/excluir/{{ f.id }}/">Excluir</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
